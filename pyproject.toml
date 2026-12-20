@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-imgtocad"
+version = "0.1.0"
+description = "LangChain tools for raster floor-plan preprocessing, 2D outline extraction to DXF/SVG, and CAD drawing scale inspection."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Peternil90", email = "happy@imgtocad.com" },
+]
+keywords = ["langchain", "cad", "dxf", "svg", "floor-plan", "vectorization", "ezdxf"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "langchain-core>=0.3.15,<2.0.0",
+    "pydantic>=2.7,<3.0",
+    "pillow>=10.0",
+    "ezdxf>=1.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "build>=1.2",
+]
+
+[project.urls]
+Homepage = "https://imgtocad.com"
+Documentation = "https://imgtocad.com/docs/langchain"
+Repository = "https://github.com/Peternil90/langchain-imgtocad"
+Issues = "https://github.com/Peternil90/langchain-imgtocad/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
